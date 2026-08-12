@@ -1,59 +1,143 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-12-red?logo=laravel" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/PHP-%3E%3D8.2-777BB4?logo=php" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?logo=tailwindcss" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License">
 </p>
 
-## About Laravel
+# 💰 Aplikasi Penggajian Karyawan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Sistem penggajian karyawan berbasis web yang dibangun dengan **Laravel 12**. Aplikasi ini mengelola seluruh siklus penggajian — mulai dari data karyawan, absensi, cuti, tunjangan & potongan, hingga generate payroll, slip gaji (PDF), dan pengiriman email — dengan **3 level peran (role)**: Admin, HRD, dan Karyawan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Fitur Utama
 
-## Learning Laravel
+| Modul | Deskripsi |
+| --- | --- |
+| 🔐 **Autentikasi & Role** | Login, register, reset password, verifikasi email, dan otorisasi berbasis peran (Admin / HRD / Karyawan) |
+| 📊 **Dashboard per Role** | Statistik ringkas yang berbeda untuk Admin, HRD, dan Karyawan |
+| 🏢 **Departemen & Jabatan** | Manajemen data departemen dan jabatan/posisi |
+| 👥 **Karyawan** | CRUD data karyawan, **import dari Excel**, serta **export Excel & PDF** |
+| ⏱ **Absensi** | Check-in / check-out karyawan, absensi cepat oleh Admin/HRD, riwayat absensi per karyawan |
+| 🏖 **Cuti** | Pengajuan cuti oleh karyawan serta alur **approve / reject** oleh Admin/HRD |
+| 💸 **Tunjangan & Potongan** | Master data tunjangan dan potongan yang aktif dipakai dalam perhitungan gaji |
+| 🧾 **Payroll** | Generate payroll bulanan per karyawan, ubah status menjadi *paid*, kirim notifikasi email |
+| 📄 **Slip Gaji** | Slip gaji per karyawan dalam bentuk **PDF**, unduh massal, kirim via email (perorangan / bulk) |
+| 📈 **Laporan** | Laporan karyawan, absensi, dan payroll dengan **export Excel** |
+| 🔔 **Notifikasi** | Notifikasi in-app (absensi diperbarui, dsb.) + notifikasi email |
+| 📧 **Email** | Notifikasi cuti, payroll dibayar, dan slip gaji melalui mail |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🛠 Teknologi
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Laravel 12** — PHP `^8.2`
+- **MySQL** (XAMPP) — database
+- **Blade + Tailwind CSS** — antarmuka
+- **Vite** — build asset
+- **barryvdh/laravel-dompdf** — pembuatan PDF (slip gaji & laporan)
+- **maatwebsite/excel** — import/export Excel
+- **Laravel Breeze** — scaffolding autentikasi
 
-## Laravel Sponsors
+## 👥 Role & Akun Demo
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Setelah menjalankan seeder, tersedia akun demo berikut (password: `password`):
 
-### Premium Partners
+| Role | Email | Password |
+| --- | --- | --- |
+| 🛡 **Admin** | `admin@payroll.com` | `password` |
+| 👔 **HRD** | `hrd@payroll.com` | `password` |
+| 🧑‍💼 **Karyawan** | `budi@payroll.com` | `password` |
+| 👩‍💼 **Karyawan** | `siti@payroll.com` | `password` |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 📋 Persyaratan
 
-## Contributing
+- PHP `>= 8.2` (disertakan pada XAMPP versi terbaru)
+- Composer
+- Node.js & npm
+- MySQL (aktifkan melalui XAMPP Control Panel)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Instalasi (XAMPP / Windows)
 
-## Code of Conduct
+```bash
+# 1. Clone repository
+git clone https://github.com/Nabhan23/Penggajian.git
+cd Penggajian
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 2. Install dependency PHP
+composer install
 
-## Security Vulnerabilities
+# 3. Buat file konfigurasi dari template
+copy .env.example .env
+# atau di Linux/Mac: cp .env.example .env
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 4. Generate application key
+php artisan key:generate
 
-## License
+# 5. Konfigurasi database di file .env
+#    DB_CONNECTION=mysql
+#    DB_HOST=127.0.0.1
+#    DB_PORT=3306
+#    DB_DATABASE=payroll_db
+#    DB_USERNAME=root
+#    DB_PASSWORD=
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 6. Buat database "payroll_db" lewat phpMyAdmin, lalu jalankan migrasi + seeder
+php artisan migrate --seed
+
+# 7. Install & build asset frontend
+npm install
+npm run build
+# atau gunakan npm run dev selama pengembangan
+
+# 8. Jalankan server
+php artisan serve
+```
+
+Akses aplikasi di **http://127.0.0.1:8000** dan login menggunakan akun demo di atas.
+
+> 💡 Jika antrian email (queue) digunakan, jalankan juga `php artisan queue:listen` pada terminal terpisah.
+
+## ✉️ Konfigurasi Email (Opsional)
+
+Untuk mengirim notifikasi email (slip gaji, payroll, cuti), isi pengaturan SMTP di file `.env`:
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=emailanda@gmail.com
+MAIL_PASSWORD=app_password_anda
+MAIL_FROM_ADDRESS="emailanda@gmail.com"
+MAIL_FROM_NAME="PayrollPro"
+```
+
+## 🔧 Perintah Bantuan
+
+| Perintah | Fungsi |
+| --- | --- |
+| `php artisan employees:backfill` | Membuat record karyawan untuk user yang belum memiliki data karyawan |
+| `php artisan notifications:cleanup --days=30` | Menghapus notifikasi lama yang sudah dibaca (default 30 hari) |
+| `php artisan test` | Menjalankan seluruh test otomatis |
+
+## 📂 Struktur Direktori
+
+```
+app/
+├── Console/Commands/      # Perintah artisan khusus (backfill, cleanup)
+├── Exports/               # Export Excel (karyawan, absensi, payroll)
+├── Http/Controllers/      # Controller aplikasi (termasuk peran admin/hrd/employee)
+├── Imports/               # Import karyawan dari Excel
+├── Mail/                  # Mailable (leave notification, payroll paid, slip gaji)
+└── Models/                # Model Eloquent
+
+database/
+├── migrations/            # Skema database
+└── seeders/               # Seeder (role, departemen, jabatan, akun demo, dll)
+
+resources/views/           # Template Blade (dashboard, modul, email, PDF)
+routes/web.php             # Definisi route & middleware peran
+```
+
+## 📄 Lisensi
+
+Proyek ini dirilis di bawah lisensi **MIT**.
