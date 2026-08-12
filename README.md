@@ -28,6 +28,17 @@ Sistem penggajian karyawan berbasis web yang dibangun dengan **Laravel 12**. Apl
 | 🔔 **Notifikasi** | Notifikasi in-app (absensi diperbarui, dsb.) + notifikasi email |
 | 📧 **Email** | Notifikasi cuti, payroll dibayar, dan slip gaji melalui mail |
 
+## 📸 Tangkapan Layar
+
+| | |
+|:---:|:---:|
+| **Dashboard Admin** | **Data Karyawan** |
+| ![Dashboard Admin](screenshots/dashboard.png) | ![Data Karyawan](screenshots/employees.png) |
+| **Data Absensi** | **Data Penggajian** |
+| ![Data Absensi](screenshots/attendance.png) | ![Data Penggajian](screenshots/payroll.png) |
+| **Slip Gaji** | |
+| ![Slip Gaji](screenshots/salary-slips.png) | |
+
 ## 🛠 Teknologi
 
 - **Laravel 12** — PHP `^8.2`
