@@ -84,23 +84,15 @@ copy .env.example .env
 # 4. Generate application key
 php artisan key:generate
 
-# 5. Konfigurasi database di file .env
-#    DB_CONNECTION=mysql
-#    DB_HOST=127.0.0.1
-#    DB_PORT=3306
-#    DB_DATABASE=payroll_db
-#    DB_USERNAME=root
-#    DB_PASSWORD=
-
-# 6. Buat database "payroll_db" (menu Database di Laragon), lalu jalankan migrasi + seeder
+# 5. Buat database "payroll_db" (menu Database di Laragon), lalu jalankan migrasi + seeder
 php artisan migrate --seed
 
-# 7. Install & build asset frontend
+# 6. Install & build asset frontend
 npm install
 npm run build
 # atau gunakan npm run dev selama pengembangan
 
-# 8. Jalankan server
+# 7. Jalankan server
 php artisan serve
 ```
 
