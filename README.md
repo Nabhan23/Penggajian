@@ -42,7 +42,7 @@ Sistem penggajian karyawan berbasis web yang dibangun dengan **Laravel 12**. Apl
 ## 🛠 Teknologi
 
 - **Laravel 12** — PHP `^8.2`
-- **MySQL** (XAMPP) — database
+- **MySQL** (Laragon) — database
 - **Blade + Tailwind CSS** — antarmuka
 - **Vite** — build asset
 - **barryvdh/laravel-dompdf** — pembuatan PDF (slip gaji & laporan)
@@ -62,15 +62,15 @@ Setelah menjalankan seeder, tersedia akun demo berikut (password: `password`):
 
 ## 📋 Persyaratan
 
-- PHP `>= 8.2` (disertakan pada XAMPP versi terbaru)
+- Laragon (sudah termasuk PHP `>= 8.2` dan MySQL)
 - Composer
 - Node.js & npm
-- MySQL (aktifkan melalui XAMPP Control Panel)
+- MySQL (klik **Start All** di Laragon)
 
-## 🚀 Instalasi (XAMPP / Windows)
+## 🚀 Instalasi (Laragon / Windows)
 
 ```bash
-# 1. Clone repository
+# 1. Clone repository ke folder www Laragon
 git clone https://github.com/Nabhan23/Penggajian.git
 cd Penggajian
 
@@ -92,7 +92,7 @@ php artisan key:generate
 #    DB_USERNAME=root
 #    DB_PASSWORD=
 
-# 6. Buat database "payroll_db" lewat phpMyAdmin, lalu jalankan migrasi + seeder
+# 6. Buat database "payroll_db" (menu Database di Laragon), lalu jalankan migrasi + seeder
 php artisan migrate --seed
 
 # 7. Install & build asset frontend
@@ -105,6 +105,8 @@ php artisan serve
 ```
 
 Akses aplikasi di **http://127.0.0.1:8000** dan login menggunakan akun demo di atas.
+
+> 💡 Di Laragon, folder proyek biasanya ada di `C:\laragon\www\Penggajian`. Anda juga bisa klik kanan ikon Laragon → **www** → pilih proyek, lalu buka `http://penggajian.test` tanpa `php artisan serve`.
 
 > 💡 Jika antrian email (queue) digunakan, jalankan juga `php artisan queue:listen` pada terminal terpisah.
 
